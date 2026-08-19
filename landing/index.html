@@ -105,7 +105,6 @@
     border-radius: 4px;
   }
 
-  /* ---------- nav ---------- */
 
   .nav-shell {
     position: fixed;
@@ -179,7 +178,6 @@
     background: var(--line-soft);
   }
 
-  /* ---------- buttons ---------- */
 
   .btn {
     appearance: none;
@@ -244,7 +242,6 @@
 
   .link-quiet:hover { color: var(--ink); border-color: var(--ink); }
 
-  /* ---------- eyebrow / pill ---------- */
 
   .pill {
     display: inline-flex;
@@ -268,7 +265,6 @@
     background: var(--accent);
   }
 
-  /* ---------- section rhythm ---------- */
 
   section { position: relative; }
 
@@ -310,8 +306,6 @@
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
   }
-
-  /* ---------- hero ---------- */
 
   .hero {
     padding: 168px 0 0;
@@ -374,7 +368,6 @@
     justify-content: center;
   }
 
-  /* ---------- mock panel (sidebar recreation) ---------- */
 
   .mock-stage {
     margin-top: 76px;
@@ -531,8 +524,7 @@
     font-style: normal;
   }
 
-  /* ---------- tag strip ---------- */
-
+  
   .tag-strip-wrap { padding: 64px 0; }
 
   .tag-strip-label {
@@ -565,7 +557,6 @@
 
   .tag:hover { border-color: var(--accent-soft); color: var(--ink); transform: translateY(-2px); }
 
-  /* ---------- how it works ---------- */
 
   .how-grid {
     display: grid;
@@ -628,8 +619,6 @@
 
   .legend-dot { width: 6px; height: 6px; border-radius: 50%; }
 
-  /* ---------- feature grid ---------- */
-
   .feature-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -684,7 +673,6 @@
     position: relative;
   }
 
-  /* ---------- deep dive mockups ---------- */
 
   .dive-grid {
     display: grid;
@@ -716,70 +704,41 @@
   .dive-card h3 { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
   .dive-card p { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
 
-  .ctx-menu {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    background: #1c1c21;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 9px;
-    padding: 6px;
-    width: 210px;
-    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.6);
+  .keycap-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    padding: 0 12px;
   }
 
-  .ctx-item {
+  .keyrow {
     display: flex;
     align-items: center;
-    gap: 9px;
-    padding: 8px 10px;
+    gap: 13px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: #d7d7dd;
+  }
+
+  .key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
     border-radius: 6px;
-    color: #d7d7dd;
-    transition: background 0.2s, color 0.2s;
-  }
-
-  .ctx-item .glyph { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-soft); }
-  .ctx-item.is-hot { background: var(--accent); color: #fff; }
-  .ctx-item.is-hot .glyph { background: #fff; }
-
-  .tooltip-demo {
-    position: relative;
-    font-family: var(--font-mono);
-    font-size: 12px;
-  }
-
-  .tooltip-file {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: #d7d7dd;
-    padding: 9px 12px;
-    background: #1c1c21;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .tooltip-file .status-dot.excluded { border-color: #55555f; }
-
-  .tooltip-card {
-    position: absolute;
-    top: -108px;
-    left: 12px;
-    width: 236px;
     background: #232328;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 9px;
-    padding: 12px 13px;
-    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.6);
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    color: var(--accent-soft);
+    font-weight: 700;
+    font-size: 12px;
+    flex: none;
   }
 
-  .dive-visual.is-visible .tooltip-card { opacity: 1; transform: translateY(0); }
-
-  .tooltip-card .t-path { color: #fff; margin-bottom: 6px; }
-  .tooltip-card .t-line { color: #9a9aa3; font-size: 11px; line-height: 1.7; }
-  .tooltip-card .t-line b { color: var(--accent-soft); font-weight: 400; }
+  .dive-visual.is-visible .file-row { opacity: 1; transform: none; }
 
   /* ---------- get started ---------- */
 
@@ -1019,18 +978,18 @@
   <section class="hero" id="overview">
     <div class="hero-bg dot-field"></div>
     <div class="wrap hero-inner">
-      <div class="pill"><span class="dot"></span>VS CODE EXTENSION, OPEN SOURCE</div>
+      <div class="pill"><span class="dot"></span>TERMINAL TOOL, OPEN SOURCE</div>
       <h1 class="h1">
-        <span>See exactly what</span>
+        <span>See what</span>
         <span class="accent-word">your agent sees</span>
       </h1>
-      <p class="hero-lede">Context Lens opens up the black box between your repo and your AI coding agent. Every file gets a relevance score, a token count, and a plain reason it did or did not make the cut.</p>
+      <p class="hero-lede">Context Lens opens up the black box between your repo and your AI coding agent. Every file gets a relevance score, a token count, and a plain reason it did or did not make the cut, live in your terminal.</p>
       <div class="hero-cta-row">
-        <a href="#get-started" class="btn btn-primary">Install the extension<span class="dot"></span></a>
+        <a href="#get-started" class="btn btn-primary">Install Context Lens<span class="dot"></span></a>
         <a href="#how" class="link-quiet">See how scoring works</a>
       </div>
       <div class="hero-meta">
-        <span>Works in any workspace</span>
+        <span>Runs on any directory</span>
         <span>·</span>
         <span>TypeScript, JavaScript, Python, and more</span>
         <span>·</span>
@@ -1042,7 +1001,7 @@
       <div class="mock-window" id="mockWindow">
         <div class="mock-titlebar">
           <div class="tf"></div><div class="tf"></div><div class="tf"></div>
-          <span class="label">Context Lens · Agent Context</span>
+          <span class="label">context-lens ~/app --task "session refresh token"</span>
         </div>
         <div class="mock-body">
           <div class="budget-row">
@@ -1167,13 +1126,13 @@
       <div class="feature-grid" id="featureGrid">
         <div class="feature-card reveal"><span class="feature-num">01</span><h3>Token budget bar</h3><p>A running total of tokens used against your budget, live at the top of the panel as files are scored.</p></div>
         <div class="feature-card reveal"><span class="feature-num">02</span><h3>Relevance scoring</h3><p>Every file gets a 0 to 100 score computed against the task you describe, not a fixed heuristic.</p></div>
-        <div class="feature-card reveal"><span class="feature-num">03</span><h3>Exclusion reasons</h3><p>Below threshold. Budget exceeded. No relevant symbols. Every dropped file states why, on hover.</p></div>
-        <div class="feature-card reveal"><span class="feature-num">04</span><h3>Pin to context</h3><p>Force a file into context regardless of score. The override persists per workspace.</p></div>
+        <div class="feature-card reveal"><span class="feature-num">03</span><h3>Exclusion reasons</h3><p>Below threshold. Budget exceeded. No relevant symbols. Every dropped file states why, right in the row.</p></div>
+        <div class="feature-card reveal"><span class="feature-num">04</span><h3>Pin to context</h3><p>Force a file into context regardless of score. The override persists to a JSON file next to your code.</p></div>
         <div class="feature-card reveal"><span class="feature-num">05</span><h3>Exclude from context</h3><p>Force a noisy file out, even one that scored well on its own.</p></div>
         <div class="feature-card reveal"><span class="feature-num">06</span><h3>Symbol-level drill-down</h3><p>Expand a file to see which function or class actually matched, with its own score and line range.</p></div>
-        <div class="feature-card reveal"><span class="feature-num">07</span><h3>Live re-scoring</h3><p>Context updates automatically as files are saved, created, or deleted, debounced to stay quiet.</p></div>
-        <div class="feature-card reveal"><span class="feature-num">08</span><h3>Pluggable engine</h3><p>Scoring sits behind one interface. Swap in a real agent's context data without touching the sidebar.</p></div>
-        <div class="feature-card reveal"><span class="feature-num">09</span><h3>Local by default</h3><p>Scanning, scoring, and parsing all run inside the extension host. Nothing leaves your machine.</p></div>
+        <div class="feature-card reveal"><span class="feature-num">07</span><h3>Rescan on demand</h3><p>Press r after editing to rescore instantly. No file watcher guessing when you're mid-edit.</p></div>
+        <div class="feature-card reveal"><span class="feature-num">08</span><h3>Pluggable engine</h3><p>Scoring sits behind one function signature. Swap in a real agent's context data without touching the UI.</p></div>
+        <div class="feature-card reveal"><span class="feature-num">09</span><h3>Local by default</h3><p>Scanning, scoring, and parsing all run in the CLI process on your machine. Nothing leaves it.</p></div>
       </div>
     </div>
   </section>
@@ -1181,40 +1140,37 @@
   <section class="section-pad-sm">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="h2 reveal">Inside the sidebar</h2>
-        <p class="lede reveal">Every row is a decision you can see and, when you disagree with it, override.</p>
+        <h2 class="h2 reveal">Inside the terminal</h2>
+        <p class="lede reveal">Every row is a decision you can see and, when you disagree with it, override with one key.</p>
       </div>
 
       <div class="dive-grid">
         <div class="dive-card reveal">
           <div class="dive-visual">
-            <div class="ctx-menu">
-              <div class="ctx-item"><span class="glyph"></span>Pin to Context</div>
-              <div class="ctx-item is-hot"><span class="glyph"></span>Exclude from Context</div>
-              <div class="ctx-item"><span class="glyph"></span>Open File</div>
+            <div class="keycap-demo">
+              <div class="keyrow"><span class="key">P</span>pin the selected file to context</div>
+              <div class="keyrow"><span class="key">X</span>exclude it, even if it scored well</div>
+              <div class="keyrow"><span class="key">C</span>clear a pin or exclusion</div>
             </div>
           </div>
-          <h3>Right-click to override</h3>
-          <p>Pin a file the scorer underrated, or exclude one that keeps eating your budget for no good reason. Both stick, per workspace.</p>
+          <h3>One key to override</h3>
+          <p>Pin a file the scorer underrated, or exclude one that keeps eating your budget for no good reason. Both stick, written to a JSON file next to your code.</p>
         </div>
 
         <div class="dive-card reveal">
-          <div class="dive-visual" id="tooltipVisual">
-            <div class="tooltip-demo">
-              <div class="tooltip-card">
-                <div class="t-path">billing.ts</div>
-                <div class="t-line">Relevance: <b>11 / 100</b></div>
-                <div class="t-line">Tokens: <b>612</b></div>
-                <div class="t-line">Reason: <b>Below threshold</b></div>
-              </div>
-              <div class="tooltip-file">
+          <div class="dive-visual">
+            <div style="width:100%">
+              <div class="file-row" style="opacity:1;transform:none">
                 <span class="status-dot excluded"></span>
-                src/routes/billing.ts
+                <span class="path">src/routes/<span class="dim">billing.ts</span></span>
+                <span class="score">score 11</span>
+                <span class="badge excluded">Excluded</span>
               </div>
+              <div class="reason-row">Below relevance threshold (score 11 &lt; 15)</div>
             </div>
           </div>
-          <h3>Hover for the reason</h3>
-          <p>No mystery exclusions. The tooltip states the score, the token cost, and exactly which rule dropped the file.</p>
+          <h3>The reason is right there</h3>
+          <p>No mystery exclusions and nothing to hover. The score, the token cost, and the exact rule that dropped the file print inline with the row.</p>
         </div>
       </div>
     </div>
@@ -1225,17 +1181,17 @@
       <div class="start-grid">
         <div>
           <h2 class="h2 reveal">Running it takes three commands</h2>
-          <p class="lede reveal" style="margin-top:16px">No marketplace listing yet. Clone the repo, compile, and launch the Extension Development Host.</p>
+          <p class="lede reveal" style="margin-top:16px">No npm package yet if you're running from source. Clone the repo, compile, and point it at any directory.</p>
           <ul class="start-list">
             <li><span class="n">01</span>Install dependencies and compile the TypeScript source.</li>
-            <li><span class="n">02</span>Press F5 inside VS Code to launch a development host window.</li>
-            <li><span class="n">03</span>Open any folder, then set a task description to start scoring.</li>
+            <li><span class="n">02</span>Run the CLI against any directory with a task description.</li>
+            <li><span class="n">03</span>Use p, x, and c to override, enter to expand symbol matches.</li>
           </ul>
         </div>
         <div class="code-panel reveal">
           <div><span class="prompt">$</span>npm install</div>
           <div><span class="prompt">$</span>npm run compile</div>
-          <div><span class="muted">Press F5, choose "Run Extension"</span></div>
+          <div><span class="prompt">$</span>node out/cli.js . --task "add password reset"</div>
         </div>
       </div>
     </div>
@@ -1252,14 +1208,14 @@
             <span>Does this see my real AI agent's context?</span>
             <span class="faq-toggle"><span class="h"></span><span class="v"></span></span>
           </button>
-          <div class="faq-a"><p>Not by default. Context Lens ships with a local scoring engine so it is fully demoable on its own, against any open workspace. Wiring in a real agent's context data is one class away, behind a single interface.</p></div>
+          <div class="faq-a"><p>Not by default. Context Lens ships with a local scoring engine so it is fully demoable on its own, against any directory. Wiring in a real agent's context data is one function signature away.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q">
             <span>Where do pins and exclusions live?</span>
             <span class="faq-toggle"><span class="h"></span><span class="v"></span></span>
           </button>
-          <div class="faq-a"><p>In VS Code's per-workspace state. They stay with the project rather than the machine, and survive a reload of the window.</p></div>
+          <div class="faq-a"><p>In a small .context-lens-overrides.json file written next to the directory you scan. It stays with the project rather than the machine, and survives between runs.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q">
@@ -1280,7 +1236,14 @@
             <span>Is my code sent anywhere?</span>
             <span class="faq-toggle"><span class="h"></span><span class="v"></span></span>
           </button>
-          <div class="faq-a"><p>No. Scanning, scoring, and parsing all run locally inside the extension host, with no network calls.</p></div>
+          <div class="faq-a"><p>No. Scanning, scoring, and parsing all run locally inside the CLI process, with no network calls.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>Do I need VS Code, or any editor at all?</span>
+            <span class="faq-toggle"><span class="h"></span><span class="v"></span></span>
+          </button>
+          <div class="faq-a"><p>No. Context Lens is a standalone terminal tool with no editor dependency. It runs anywhere Node does.</p></div>
         </div>
       </div>
     </div>
@@ -1293,7 +1256,7 @@
         <div class="pill" style="position:relative"><span class="dot"></span>OPEN SOURCE</div>
         <h2 class="h2">Stop guessing what your agent left out.</h2>
         <p class="lede">Install Context Lens and see your workspace the way your agent scores it, file by file.</p>
-        <a href="#get-started" class="btn btn-primary">Install the extension<span class="dot"></span></a>
+        <a href="#get-started" class="btn btn-primary">Install Context Lens<span class="dot"></span></a>
       </div>
     </div>
   </section>

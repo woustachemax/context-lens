@@ -1,5 +1,3 @@
-import * as vscode from 'vscode';
-
 export type ContextStatus = 'included' | 'excluded' | 'pinned';
 
 export interface SymbolMatch {
@@ -10,7 +8,7 @@ export interface SymbolMatch {
 }
 
 export interface ContextItem {
-  uri: vscode.Uri;
+  absPath: string;
   relativePath: string;
   score: number;
   tokens: number;
@@ -31,6 +29,8 @@ export interface Overrides {
   excluded: Set<string>;
 }
 
-export interface IContextEngine {
-  computeContext(task: string, overrides: Overrides): Promise<ContextSnapshot>;
+export interface ScanOptions {
+  tokenBudget: number;
+  threshold: number;
+  maxFiles: number;
 }

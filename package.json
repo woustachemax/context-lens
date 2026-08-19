@@ -1,152 +1,51 @@
 {
-  "name": "context-lens",
-  "displayName": "Context Lens",
-  "description": "Visibility and control layer over an AI coding agent's repo context: see what's included, excluded, or pinned, and why.",
+  "name": "context-lens-tui",
   "version": "0.1.0",
-  "publisher": "superbrain",
-  "engines": {
-    "vscode": "^1.85.0"
-  },
-  "categories": [
-    "Other"
+  "description": "See exactly which files an AI coding agent's context window would include, exclude, or pin, and why, scored live in your terminal.",
+  "keywords": [
+    "cli",
+    "tui",
+    "context",
+    "ai-agent",
+    "tf-idf",
+    "developer-tools"
   ],
-  "activationEvents": [],
-  "main": "./out/extension.js",
-  "contributes": {
-    "viewsContainers": {
-      "activitybar": [
-        {
-          "id": "contextLens",
-          "title": "Context Lens",
-          "icon": "media/icon.svg"
-        }
-      ]
-    },
-    "views": {
-      "contextLens": [
-        {
-          "id": "contextLens.tree",
-          "name": "Agent Context"
-        }
-      ]
-    },
-    "commands": [
-      {
-        "command": "contextLens.refresh",
-        "title": "Context Lens: Refresh",
-        "icon": "$(refresh)"
-      },
-      {
-        "command": "contextLens.setTask",
-        "title": "Context Lens: Set Task Description",
-        "icon": "$(edit)"
-      },
-      {
-        "command": "contextLens.pin",
-        "title": "Pin to Context",
-        "icon": "$(pin)"
-      },
-      {
-        "command": "contextLens.exclude",
-        "title": "Exclude from Context",
-        "icon": "$(circle-slash)"
-      },
-      {
-        "command": "contextLens.clearOverride",
-        "title": "Clear Manual Override",
-        "icon": "$(discard)"
-      },
-      {
-        "command": "contextLens.openFile",
-        "title": "Open File"
-      }
-    ],
-    "menus": {
-      "view/title": [
-        {
-          "command": "contextLens.refresh",
-          "when": "view == contextLens.tree",
-          "group": "navigation@1"
-        },
-        {
-          "command": "contextLens.setTask",
-          "when": "view == contextLens.tree",
-          "group": "navigation@2"
-        }
-      ],
-      "view/item/context": [
-        {
-          "command": "contextLens.pin",
-          "when": "view == contextLens.tree && viewItem =~ /file/ && viewItem != file-pinned",
-          "group": "inline@1"
-        },
-        {
-          "command": "contextLens.exclude",
-          "when": "view == contextLens.tree && viewItem =~ /file/ && viewItem != file-excluded",
-          "group": "inline@2"
-        },
-        {
-          "command": "contextLens.clearOverride",
-          "when": "view == contextLens.tree && (viewItem == file-pinned || viewItem == file-excluded)",
-          "group": "inline@3"
-        }
-      ]
-    },
-    "configuration": {
-      "title": "Context Lens",
-      "properties": {
-        "contextLens.tokenBudget": {
-          "type": "number",
-          "default": 8000,
-          "description": "Total mock token budget available to the agent's context window."
-        },
-        "contextLens.relevanceThreshold": {
-          "type": "number",
-          "default": 15,
-          "description": "Minimum relevance score (0-100) a file needs to be considered for inclusion."
-        },
-        "contextLens.excludeGlobs": {
-          "type": "array",
-          "default": [
-            "**/node_modules/**",
-            "**/.git/**",
-            "**/out/**",
-            "**/dist/**",
-            "**/build/**",
-            "**/*.lock",
-            "**/package-lock.json",
-            "**/*.png",
-            "**/*.jpg",
-            "**/*.jpeg",
-            "**/*.gif",
-            "**/*.svg",
-            "**/*.ico",
-            "**/*.woff",
-            "**/*.woff2"
-          ],
-          "description": "Glob patterns for files never considered as context candidates."
-        },
-        "contextLens.maxFiles": {
-          "type": "number",
-          "default": 500,
-          "description": "Maximum number of workspace files to scan for scoring."
-        }
-      }
-    }
+  "license": "MIT",
+  "author": "woustachemax",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/woustachemax/superbrain-assesment.git"
+  },
+  "homepage": "https://github.com/woustachemax/superbrain-assesment#readme",
+  "bugs": {
+    "url": "https://github.com/woustachemax/superbrain-assesment/issues"
+  },
+  "bin": {
+    "context-lens": "out/cli.js"
+  },
+  "files": [
+    "out",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./"
+    "watch": "tsc -watch -p ./",
+    "start": "node out/cli.js",
+    "prepublishOnly": "npm run compile"
   },
   "dependencies": {
     "@babel/parser": "^7.28.5",
-    "@babel/traverse": "^7.28.5"
+    "@babel/traverse": "^7.28.5",
+    "blessed": "^0.1.81"
   },
   "devDependencies": {
     "@types/babel__traverse": "^7.28.0",
+    "@types/blessed": "^0.1.27",
     "@types/node": "^20.11.0",
-    "@types/vscode": "^1.85.0",
     "typescript": "^5.4.0"
   }
 }
